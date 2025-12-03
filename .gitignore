@@ -1,0 +1,4 @@
+.env
+__pycache__/
+resources
+best-vgg11-model.ckpt

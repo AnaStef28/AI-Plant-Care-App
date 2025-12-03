@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # The FastAPI Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: plant_ai_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./resources:/app/resources # Persist vector DB
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY} # Passes key from your local system
+
+  # The Streamlit Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: plant_ai_frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://backend:8000 # Tells Streamlit to talk to the backend service
+    depends_on:
+      - backend
